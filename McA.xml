@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Equipment xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <License licenseId="" licensePath="" />
+  <DataCollections>
+    <Data id="Provider" value="Microsoft.ACE.OLEDB.12.0" />
+    <!--<Data id="DataSource" value="D:\shanu\Clinic.mdb" />-->
+    <Data id="DataSource" value="C:\Temp\ClinicDB.mdb" />
+    <Data id="PersistSecurityInfo" value="False" />
+    <Data id="PwdString" value="Jet OLEDB:Database Password='xxx'" />
+    <!--<Data id="BackupPath" value="D:\Test\MyClinic.mdb" />-->
+    <Data id="BackupPath" value="C:\Temp\ClinicDB1.mdb" />
+    <Data id="LicenseID" value="dgk" />
+    <Data id="LicensedTo" value="Dr. Himanshu" />
+    <Data id="LicensedForComp" value="asf" />
+  </DataCollections>
+</Equipment>
