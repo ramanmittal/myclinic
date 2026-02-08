@@ -1,6 +1,7 @@
 using MyClinicApp.BO;
 using System;
 using System.Data;
+using System.Data.Common;
 using System.Data.OleDb;
 using System.IO;
 
@@ -96,20 +97,33 @@ internal class ChambersDB
 		int result = 0;
 		using (OleDbConnection myConnection = new OleDbConnection(Helpers.ConnectionString))
 		{
-			using (OleDbCommand myCommand = new OleDbCommand(Helpers.Chambers_Insert, myConnection))
+            var maxChamberId = 1;
+            using (OleDbCommand myCommand = new OleDbCommand("Select Max(ChamberId) as MaxChamberId from tblChambers", myConnection))
 			{
 				myCommand.CommandType = CommandType.Text;
+                myConnection.Open();				
+                using (OleDbDataReader myReader = myCommand.ExecuteReader())
+				{					
+					myReader.Read();
+					maxChamberId = myReader.GetInt32(myReader.GetOrdinal("MaxChamberId"));
+					maxChamberId = maxChamberId == -1 ? 1 : maxChamberId + 1; 
+					myReader.Close();
+                }
+			}
+			using (OleDbCommand myCommand = new OleDbCommand("insert into tblChambers values( @chamberID,@ChamberName, @ChamberInfo)", myConnection))
+			{
+                myCommand.CommandType = CommandType.Text;
+                myCommand.Parameters.AddWithValue("@chamberID", maxChamberId);
 				myCommand.Parameters.AddWithValue("@ChamberName", chamberDetails.ChamberName);
 				myCommand.Parameters.AddWithValue("@ChamberInfo", chamberDetails.ChamberInfo);
-				myConnection.Open();
 				int numberOfRecordsAffected = myCommand.ExecuteNonQuery();
 				if (numberOfRecordsAffected == 0)
 				{
 					throw new DBConcurrencyException("Can't update Chambers as it has been updated by someone else");
 				}
-				result = numberOfRecordsAffected;
+				result = numberOfRecordsAffected; 
 			}
-			myConnection.Close();
+            myConnection.Close();
 		}
 		return result;
 	}

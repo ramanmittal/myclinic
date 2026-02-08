@@ -28,8 +28,9 @@ public class Main_Form : Form
 	private ToolStripMenuItem mnuSearch;
 
 	private ToolStripMenuItem mnuPatient;
+	private ToolStripMenuItem mnuChamber;
 
-	private ToolStripMenuItem mnuSpecialFunctions;
+    private ToolStripMenuItem mnuSpecialFunctions;
 
 	private ToolStripMenuItem mnuAddMedicine;
 
@@ -42,6 +43,7 @@ public class Main_Form : Form
 	private ToolStripStatusLabel toolStripStatusLabel1;
 
 	private ToolStripMenuItem mnuAddPatient;
+	private ToolStripMenuItem mnuAddChamber;
 
 	private ToolStripMenuItem mnuUpdatePatient;
 
@@ -135,8 +137,10 @@ public class Main_Form : Form
 		this.menuStrip = new System.Windows.Forms.MenuStrip();
 		this.mnuWelcome = new System.Windows.Forms.ToolStripMenuItem();
 		this.mnuSearch = new System.Windows.Forms.ToolStripMenuItem();
+		this.mnuChamber = new System.Windows.Forms.ToolStripMenuItem();
 		this.mnuPatient = new System.Windows.Forms.ToolStripMenuItem();
 		this.mnuAddPatient = new System.Windows.Forms.ToolStripMenuItem();
+		this.mnuAddChamber = new System.Windows.Forms.ToolStripMenuItem();
 		this.mnuUpdatePatient = new System.Windows.Forms.ToolStripMenuItem();
 		this.mnuVisitEntry = new System.Windows.Forms.ToolStripMenuItem();
 		this.mnuSpecialFunctions = new System.Windows.Forms.ToolStripMenuItem();
@@ -163,7 +167,7 @@ public class Main_Form : Form
 		base.SuspendLayout();
 		this.menuStrip.BackColor = System.Drawing.SystemColors.ActiveCaption;
 		this.menuStrip.Font = new System.Drawing.Font("Arial", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-		this.menuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[9] { this.mnuWelcome, this.mnuSearch, this.mnuPatient, this.mnuVisitEntry, this.mnuSpecialFunctions, this.mnuCertificate, this.mnuPatientBill, this.mnuReports, this.mnucmbMedicineOption });
+		this.menuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[10] { this.mnuWelcome, this.mnuSearch, this.mnuChamber, this.mnuPatient, this.mnuVisitEntry, this.mnuSpecialFunctions, this.mnuCertificate, this.mnuPatientBill, this.mnuReports, this.mnucmbMedicineOption });
 		this.menuStrip.Location = new System.Drawing.Point(0, 0);
 		this.menuStrip.Name = "menuStrip";
 		this.menuStrip.Padding = new System.Windows.Forms.Padding(7, 2, 0, 2);
@@ -178,15 +182,21 @@ public class Main_Form : Form
 		this.mnuSearch.Size = new System.Drawing.Size(61, 23);
 		this.mnuSearch.Text = "S&earch";
 		this.mnuSearch.Click += new System.EventHandler(mnuSearch_Click);
-		this.mnuPatient.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[2] { this.mnuAddPatient, this.mnuUpdatePatient });
-		this.mnuPatient.Name = "mnuPatient";
+		this.mnuPatient.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[2] { this.mnuAddPatient, this.mnuUpdatePatient });		
+		this.mnuPatient.Name = "mnuPatient";		
 		this.mnuPatient.Size = new System.Drawing.Size(61, 23);
-		this.mnuPatient.Text = "&Patient";
+		this.mnuPatient.Text = "&Patient";		
 		this.mnuAddPatient.Name = "mnuAddPatient";
 		this.mnuAddPatient.Size = new System.Drawing.Size(162, 22);
 		this.mnuAddPatient.Text = "&Add Patient";
 		this.mnuAddPatient.Click += new System.EventHandler(mnuAddPatient_Click);
-		this.mnuUpdatePatient.Name = "mnuUpdatePatient";
+        this.mnuChamber.Name = "mnuChamber";
+        this.mnuChamber.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[1] { this.mnuAddChamber });
+        this.mnuChamber.Text = "Chamber";
+        this.mnuAddChamber.Name = "mnuAddChamber";        
+        this.mnuAddChamber.Text = "Add Chamber";
+		this.mnuAddChamber.Click += new System.EventHandler(mnuAddChamber_Click);
+        this.mnuUpdatePatient.Name = "mnuUpdatePatient";
 		this.mnuUpdatePatient.Size = new System.Drawing.Size(162, 22);
 		this.mnuUpdatePatient.Text = "&Update Patient";
 		this.mnuUpdatePatient.Click += new System.EventHandler(mnuUpdatePatient_Click);
@@ -323,7 +333,24 @@ public class Main_Form : Form
 		}
 	}
 
-	private void mnuAddPatient_Click(object sender, EventArgs e)
+    private void mnuAddChamber_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            if (!IsFormExists("frmChamber"))
+            {
+                MyClinicApp.Master_Forms.frmChamber newform = new MyClinicApp.Master_Forms.frmChamber();
+                newform.MdiParent = this;
+                newform.Show();
+            }
+        }
+        catch (Exception excep)
+        {
+            Helpers.ErrorHandler(excep);
+        }
+    }
+
+    private void mnuAddPatient_Click(object sender, EventArgs e)
 	{
 		try
 		{
