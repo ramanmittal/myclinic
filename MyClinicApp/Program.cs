@@ -39,9 +39,9 @@ internal static class Program
 				case "provider":
 					provider = aNode.Attributes["value"].Value.ToString();
 					break;
-				case "datasource":
-					datasource = aNode.Attributes["value"].Value.ToString();
-					break;
+				//case "datasource":
+				//	datasource = aNode.Attributes["value"].Value.ToString();
+				//	break;
 				case "persistsecurityinfo":
 					security = aNode.Attributes["value"].Value.ToString();
 					break;
@@ -51,7 +51,8 @@ internal static class Program
 				}
 			}
 		}
-		string data = "";
+        datasource = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData) + "\\MyClinic\\ClinicDB.mdb";
+        string data = "";
 		data = "Provider=" + provider + "; Data Source=" + datasource + ";Persist Security Info=" + security + "; " + password;
 		Helpers.ConnectionString = data;
 	}

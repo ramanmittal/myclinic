@@ -1823,44 +1823,56 @@ public class frmVisitEntry : Form
 			SetProgress(1, isComplete: false);
 			VisitsCollection vscollect = VisitsController.GetVisits(Main_Form.PatientId);
 			int MaxVisitId = vscollect.Max((Visits x) => x.VisitId);
-			foreach (PrescriptionperVisit prescripPV in prescripPVCollection)
-			{
-				prescripPV.VisitId = MaxVisitId;
-				PrescriptionPerVisitController.Insert(prescripPV);
-			}
-			SetProgress(1, isComplete: false);
+            if (prescripPVCollection != null)
+            {
+                foreach (PrescriptionperVisit prescripPV in prescripPVCollection)
+                {
+                    prescripPV.VisitId = MaxVisitId;
+                    PrescriptionPerVisitController.Insert(prescripPV);
+                }
+            }
+            SetProgress(1, isComplete: false);
 			VisitDiagnosisCollection visitdigcollection = (VisitDiagnosisCollection)Main_Form.visitdiagnosislist;
-			foreach (VisitDiagnosis visitdig in visitdigcollection)
+            if (visitdigcollection != null)
+            {
+                foreach (VisitDiagnosis visitdig in visitdigcollection)
+                {
+                    if (visitdig.VisitDiagnosisId > 0)
+                    {
+                        VisitDiagnosisController.Update(visitdig);
+                    }
+                    else
+                    {
+                        VisitDiagnosisController.Insert(visitdig);
+                    }
+                }
+            }
+            SetProgress(1, isComplete: false);
+            if (prescripPVCollection != null)
+            {
+                foreach (PrescriptionperVisit prescripPV in prescripPVCollection)
+                {
+                    MedicineController.Update_Qty(prescripPV.MedId.ToString(), prescripPV.Dose);
+                }
+            }
+            VisitChangesController.Insert(MaxVisitId, PatId, VisitDt, Convert.ToInt32(cmbPaymentMode.SelectedValue), txtPaid.Text, Convert.ToString(VisitDt), txtComplaint.Text.Trim());
+            VisitChangesCollection vschangescollect = VisitChangesController.GetVisitChangesList(MaxVisitId);
+            int MaxVisitChangesId = vschangescollect.Any() ? vschangescollect.Max((VisitChanges x) => x.VisitChangesId) : 0;
+            PrescriptionPerVisitCollection prescripPerVisitCollection = new PrescriptionPerVisitCollection();
+            prescripPerVisitCollection = PrescriptionPerVisitController.GetPrescriptionperVisit(PatId, MaxVisitId);
+			if (prescripPerVisitCollection != null)
 			{
-				if (visitdig.VisitDiagnosisId > 0)
+				foreach (PrescriptionperVisit prescripPVoldValue in prescripPerVisitCollection)
 				{
-					VisitDiagnosisController.Update(visitdig);
-				}
-				else
-				{
-					VisitDiagnosisController.Insert(visitdig);
-				}
-			}
-			SetProgress(1, isComplete: false);
-			foreach (PrescriptionperVisit prescripPV in prescripPVCollection)
-			{
-				MedicineController.Update_Qty(prescripPV.MedId.ToString(), prescripPV.Dose);
-			}
-			VisitChangesController.Insert(MaxVisitId, PatId, VisitDt, Convert.ToInt32(cmbPaymentMode.SelectedValue), txtPaid.Text, Convert.ToString(VisitDt), txtComplaint.Text.Trim());
-			VisitChangesCollection vschangescollect = VisitChangesController.GetVisitChangesList(MaxVisitId);
-			int MaxVisitChangesId = vschangescollect.Max((VisitChanges x) => x.VisitChangesId);
-			PrescriptionPerVisitCollection prescripPerVisitCollection = new PrescriptionPerVisitCollection();
-			prescripPerVisitCollection = PrescriptionPerVisitController.GetPrescriptionperVisit(PatId, MaxVisitId);
-			foreach (PrescriptionperVisit prescripPVoldValue in prescripPerVisitCollection)
-			{
-				PrescriptionperVisitChanges prescripPVChanges = new PrescriptionperVisitChanges();
-				prescripPVChanges.VisitChangesId = MaxVisitChangesId;
-				prescripPVChanges.PatId = prescripPVoldValue.PatId;
-				prescripPVChanges.PrescripId = prescripPVoldValue.PrescripId;
-				prescripPVChanges.PresciptionId = prescripPVoldValue.PresciptionId;
-				prescripPVChanges.MedId = prescripPVoldValue.MedId;
-				prescripPVChanges.Dose = prescripPVoldValue.Dose;
-				PrescriptionPerVisitChangesController.Insert(prescripPVChanges);
+					PrescriptionperVisitChanges prescripPVChanges = new PrescriptionperVisitChanges();
+					prescripPVChanges.VisitChangesId = MaxVisitChangesId;
+					prescripPVChanges.PatId = prescripPVoldValue.PatId;
+					prescripPVChanges.PrescripId = prescripPVoldValue.PrescripId;
+					prescripPVChanges.PresciptionId = prescripPVoldValue.PresciptionId;
+					prescripPVChanges.MedId = prescripPVoldValue.MedId;
+					prescripPVChanges.Dose = prescripPVoldValue.Dose;
+					PrescriptionPerVisitChangesController.Insert(prescripPVChanges);
+				} 
 			}
 			SetProgress(1, isComplete: true);
 			Close();

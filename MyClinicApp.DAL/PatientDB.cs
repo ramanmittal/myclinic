@@ -181,7 +181,7 @@ internal class PatientDB
 		{
 			using (OleDbCommand myCommand = new OleDbCommand(Helpers.Patient_Insert, myConnection))
 			{
-				myCommand.CommandType = CommandType.Text;
+				myCommand.CommandType = CommandType.StoredProcedure;
 				myCommand.Parameters.AddWithValue("@ChamberInfo", Helpers.ValidateValues(patientDetails.ChamberInfo));
 				myCommand.Parameters.AddWithValue("@EntryDate", Helpers.ValidateValues(patientDetails.EntryDate));
 				myCommand.Parameters.AddWithValue("@Gender", Helpers.ValidateValues(patientDetails.Gender));

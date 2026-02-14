@@ -1,6 +1,7 @@
+using MyClinicApp.BO;
+using System;
 using System.Data;
 using System.Data.OleDb;
-using MyClinicApp.BO;
 
 namespace MyClinicApp.DAL;
 
@@ -174,17 +175,18 @@ internal class MedicineDB
 		bool result = false;
 		using (OleDbConnection myConnection = new OleDbConnection(Helpers.ConnectionString))
 		{
-			using (OleDbCommand myCommand = new OleDbCommand(Helpers.Medicine_Update, myConnection))
+			var script = @"UPDATE tblMedlist SET MedCode = @MedCode, MedDesc = @MedDesc, Price = @Price, Quantity = @Quantity, MedType = @MedType, Company = @Company, DeActDate = @DeActDate, DeActTag = @DeActTag WHERE MedId = @MedId;";            
+            using (OleDbCommand myCommand = new OleDbCommand(script, myConnection))
 			{
-				myCommand.CommandType = CommandType.StoredProcedure;
+				myCommand.CommandType = CommandType.Text;
 				myCommand.Parameters.AddWithValue("@MedCode", medDetails.MedCode);
 				myCommand.Parameters.AddWithValue("@MedDesc", medDetails.MedName);
 				myCommand.Parameters.AddWithValue("@Price", medDetails.Price);
 				myCommand.Parameters.AddWithValue("@Quantity", medDetails.Quantity);
 				myCommand.Parameters.AddWithValue("@MedType", medDetails.MedType);
 				myCommand.Parameters.AddWithValue("@Company", medDetails.Company);
-				myCommand.Parameters.AddWithValue("@DeActTag", medDetails.DeActTag);
-				myCommand.Parameters.AddWithValue("@DeActDate", medDetails.DeActDate);
+				myCommand.Parameters.AddWithValue("@DeActDate", medDetails.DeActDate.Date);
+                myCommand.Parameters.AddWithValue("@DeActTag", medDetails.DeActTag);
 				myCommand.Parameters.AddWithValue("@MedId", medDetails.MedId);
 				myConnection.Open();
 				if (myCommand.ExecuteNonQuery() == 0)

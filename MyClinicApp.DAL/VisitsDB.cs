@@ -12,9 +12,29 @@ internal class VisitsDB
 		Visits visit = null;
 		using (OleDbConnection myConnection = new OleDbConnection(Helpers.ConnectionString))
 		{
-			using (OleDbCommand myCommand = new OleDbCommand(Helpers.Visit_GetItem, myConnection))
+			var script = @"
+SELECT tblVisits.VisitId, tblVisits.PatId, tblVisits.VisitNo,tblVisits.INVESTIGAT, tblVisits.COMPLAINTS, tblVisits.NextDt, tblVisits.MED_Prc, tblVisits.PAT_Prc, tblVisits.SUG_Prc, tblVisits.CONSUL_Prc, tblVisits.FASTING, tblVisits.POST_P, tblVisits.RANDOM, tblVisits.WT, tblVisits.BP, tblVisits.TEMPR, tblVisits.OB_KENT,  tblVisits.COMMENTS, tblVisits.TIME, tblVisits.CLINIC_COD, tblVisits.Audio_Path, tblVisits.Pic_Path, tblVisits.Video_Path, tblVisits.PaymentModeID,tblVisits.VisitDt,FORMAT(tblVisits.VisitDt,""dd/mm/yyyy"") & "" "" & FORMAT(tblVisits.TIME,""hh:mm:ss"")  AS VisitDt
+,tblKentObservation.KentDesc ,tblPaymentMode.PaymentModeDesc,Summary.TotalPaidAmount AS PaidAmount
+FROM (
+  (
+    tblVisits 
+    LEFT JOIN tblKentObservation ON tblVisits.OB_Kent = tblKentObservation.KentId
+  ) 
+  LEFT JOIN tblPaymentMode ON tblVisits.PaymentModeID = tblPaymentMode.PaymentModeID
+) 
+LEFT JOIN (
+    SELECT 
+        VisitID, 
+        COUNT(PaymentModeID) AS PayModeCount, 
+        SUM(PaidAmount) AS TotalPaidAmount
+    FROM tblVisitChanges
+    GROUP BY VisitID
+) AS Summary ON tblVisits.VisitId = Summary.VisitID
+Where tblVisits.VisitID=@Visitid;
+";
+			using (OleDbCommand myCommand = new OleDbCommand(script, myConnection))
 			{
-				myCommand.CommandType = CommandType.StoredProcedure;
+				myCommand.CommandType = CommandType.Text;
 				myCommand.Parameters.AddWithValue("@Visitid", visitid);
 				myConnection.Open();
 				using OleDbDataReader myReader = myCommand.ExecuteReader();
@@ -57,9 +77,19 @@ internal class VisitsDB
 		int totalAmount = 0;
 		using (OleDbConnection myConnection = new OleDbConnection(Helpers.ConnectionString))
 		{
-			using (OleDbCommand myCommand = new OleDbCommand(Helpers.Visit_Total_Balance, myConnection))
+			var script = @"
+SELECT IIf(ISNULL(SUM(tblVisits.MED_Prc)),0,SUM(tblVisits.MED_Prc)) + IIf(ISNULL(SUM(tblVisits.PAT_Prc)),0,SUM(tblVisits.PAT_Prc)) + IIf(ISNULL(SUM(tblVisits.SUG_Prc)),0,SUM(tblVisits.SUG_Prc)) +
+IIf(ISNULL(SUM(tblVisits.CONSUL_Prc)),0,SUM(tblVisits.CONSUL_Prc)) -
+(SELECT IIf(ISNULL(SUM(tblVisitChanges.PaidAmount)),0,SUM(tblVisitChanges.PaidAmount)) AS TotalPaidAmount
+FROM tblVisitChanges
+WHERE tblVisitChanges.VisitID <=@visitID AND tblVisitChanges.PatID=@patID
+) AS PaidAmount
+FROM tblVisits
+WHERE tblVisits.VisitId<=@visitID AND tblVisits.PatID=@patID;
+";
+			using (OleDbCommand myCommand = new OleDbCommand(script, myConnection))
 			{
-				myCommand.CommandType = CommandType.StoredProcedure;
+				myCommand.CommandType = CommandType.Text;
 				myCommand.Parameters.AddWithValue("@VisitId", visitid);
 				myCommand.Parameters.AddWithValue("@PatId", patid);
 				myConnection.Open();

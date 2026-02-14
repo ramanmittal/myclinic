@@ -44,7 +44,7 @@ internal class Helpers
 
 	public static string Patient_Getlist_All = "usp_Patient_Getlist_All";
 
-	public static string Patient_Insert = "Execute usp_Patient_Insert";
+	public static string Patient_Insert = "usp_Patient_Insert";
 
 	public static string Patient_Update = "usp_Patient_Update";
 

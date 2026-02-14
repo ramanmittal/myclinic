@@ -67,41 +67,55 @@ public class frmMedicine : Form
 	private Button btnAddNew;
 
 	public frmMedicine()
-	{
-		InitializeComponent();
-		cmbType.DataSource = new BindingSource(Helpers.GetMedicineTypes(), null);
-		cmbType.DisplayMember = "Key";
-		cmbType.ValueMember = "Value";
-		dgvMedList.DataSource = MedicineController.GetMedicine(GetAll: true);
-		dgvMedList.Columns[0].Visible = false;
-		btnSave.Tag = string.Empty;
-	}
+    {
+        InitializeComponent();
+        cmbType.DataSource = new BindingSource(Helpers.GetMedicineTypes(), null);
+        cmbType.DisplayMember = "Key";
+        cmbType.ValueMember = "Value";
+        LoadMedicine();
+        dgvMedList.Columns[0].Visible = false;
+        dgvMedList.Columns["DeActTag"].ReadOnly = true;
+        btnSave.Tag = string.Empty;
+    }
 
-	private void btnSave_Click(object sender, EventArgs e)
+    private void LoadMedicine()
+    {
+        dgvMedList.DataSource = MedicineController.GetMedicine(GetAll: true);
+    }
+
+    private void btnSave_Click(object sender, EventArgs e)
 	{
 		try
 		{
+			int units = 0;
+			decimal price = 0;
+			int.TryParse(txtQuantity.Text, out units);
+			decimal.TryParse(txtPrice.Text, out price);
 			if (Convert.ToString(btnSave.Tag) == string.Empty)
 			{
-				MedicineController.Insert(txtCode.Text, txtName.Text, Convert.ToString(cmbType.SelectedValue), Convert.ToDecimal(txtPrice.Text), Convert.ToInt32(txtQuantity.Text), txtCompany.Text);
+				MedicineController.Insert(txtCode.Text, txtName.Text, Convert.ToString(cmbType.SelectedValue), price, units, txtCompany.Text);
 			}
 			else if (chkDeactivate.Checked)
 			{
-				MedicineController.Update(Convert.ToInt32(btnSave.Tag), txtCode.Text, txtName.Text, Convert.ToString(cmbType.SelectedValue), Convert.ToDecimal(txtPrice.Text), Convert.ToInt32(txtQuantity.Text), txtCompany.Text, chkDeactivate.Checked, DateTime.Now);
+				MedicineController.Update(Convert.ToInt32(btnSave.Tag), txtCode.Text, txtName.Text, Convert.ToString(cmbType.SelectedValue), price, units, txtCompany.Text, chkDeactivate.Checked, DateTime.Now);
 			}
 			else
 			{
-				MedicineController.Update(Convert.ToInt32(btnSave.Tag), txtCode.Text, txtName.Text, Convert.ToString(cmbType.SelectedValue), Convert.ToDecimal(txtPrice.Text), Convert.ToInt32(txtQuantity.Text), txtCompany.Text, chkDeactivate.Checked, Convert.ToDateTime("01/01/1900"));
+				MedicineController.Update(Convert.ToInt32(btnSave.Tag), txtCode.Text, txtName.Text, Convert.ToString(cmbType.SelectedValue), price, units, txtCompany.Text, chkDeactivate.Checked, Convert.ToDateTime("01/02/1900"));
 			}
 			txtCode.Enabled = true;
 			if (MessageBox.Show("Changes saved. Do you want to do more changes?", "MyClinicApp", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.No)
 			{
 				Close();
 			}
-		}
+			LoadMedicine();
+            dgvMedList.Update();
+            dgvMedList.Refresh();
+
+        }
 		catch (Exception excep)
 		{
-			Helpers.ErrorHandler(excep);
+				Helpers.ErrorHandler(excep);
 		}
 	}
 
@@ -133,10 +147,11 @@ public class frmMedicine : Form
 
 	private void btnAddNew_Click(object sender, EventArgs e)
 	{
-		txtCode.Enabled = false;
+		//txtCode.Enabled = false;
 		btnSave.Tag = string.Empty;
-		MedicineCollection medlist = MedicineController.GetMedicine(GetAll: true);
-		txtCode.Text = (medlist.Select((Medicine max) => Convert.ToInt32(max.MedCode)).Max() + 1).ToString();
+		//MedicineCollection medlist = MedicineController.GetMedicine(GetAll: true);
+		//txtCode.Text = (medlist.Select((Medicine max) => Convert.ToInt32(max.MedCode)).Max() + 1).ToString();
+		txtCode.Text = "";
 		txtName.Text = string.Empty;
 		txtPrice.Text = "0";
 		txtQuantity.Text = "0";

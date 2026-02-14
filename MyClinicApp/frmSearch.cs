@@ -122,22 +122,22 @@ public class frmSearch : Form
 
 	private void btnReset_Click(object sender, EventArgs e)
 	{
-		try
-		{
-			txtName.Text = string.Empty;
-			txtAddress.Text = string.Empty;
-			txtPhone.Text = string.Empty;
-			dgvSearch.DataSource = PatientController.SearchPatient("00000000", txtAddress.Text.Trim(), txtPhone.Text.Trim(), "-1", "-1");
-			dgvSearch.Columns["PatId"].Visible = false;
-			dgvSearch.Columns["ProfilePic"].Visible = false;
-			dgvSearch.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells;
-			dgvSearch.AutoResizeColumns();
-		}
-		catch (Exception excep)
-		{
-			Helpers.ErrorHandler(excep);
-		}
-	}
+        try
+        {
+            txtName.Text = string.Empty;
+            txtAddress.Text = string.Empty;
+            txtPhone.Text = string.Empty;
+            dgvSearch.DataSource = PatientController.SearchPatient("00000000", txtAddress.Text.Trim(), txtPhone.Text.Trim(), "-1", "-1");
+            dgvSearch.Columns["PatId"].Visible = false;
+            dgvSearch.Columns["ProfilePic"].Visible = false;
+            dgvSearch.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells;
+            dgvSearch.AutoResizeColumns();           
+        }
+        catch (Exception excep)
+        {
+            Helpers.ErrorHandler(excep);
+        }
+    }
 
 	private void dgvSearch_RowEnter(object sender, DataGridViewCellEventArgs e)
 	{
@@ -250,7 +250,9 @@ public class frmSearch : Form
 			{
 				Main_Form.PatientId = Convert.ToInt32(dgvSearch.Rows[0].Cells[0].Value);
 			}
-			dgvSearch.Focus();
+            
+
+            dgvSearch.Focus();
 		}
 		catch (Exception excep)
 		{
@@ -628,220 +630,300 @@ public class frmSearch : Form
 
 	private void InitializeComponent()
 	{
-		this.groupBox1 = new System.Windows.Forms.GroupBox();
-		this.cmbPatientStatus = new System.Windows.Forms.ComboBox();
-		this.lblPatientStatus = new System.Windows.Forms.Label();
-		this.cmbChambers = new System.Windows.Forms.ComboBox();
-		this.label4 = new System.Windows.Forms.Label();
-		this.btnReset = new System.Windows.Forms.Button();
-		this.txtPhone = new System.Windows.Forms.TextBox();
-		this.label3 = new System.Windows.Forms.Label();
-		this.txtAddress = new System.Windows.Forms.TextBox();
-		this.label2 = new System.Windows.Forms.Label();
-		this.btnSearch = new System.Windows.Forms.Button();
-		this.txtName = new System.Windows.Forms.TextBox();
-		this.label1 = new System.Windows.Forms.Label();
-		this.dgvSearch = new System.Windows.Forms.DataGridView();
-		this.splitter1 = new System.Windows.Forms.Splitter();
-		this.grpHelp = new System.Windows.Forms.GroupBox();
-		this.lblHelp = new System.Windows.Forms.Label();
-		this.profilePic = new System.Windows.Forms.PictureBox();
-		this.btnAddPatient = new System.Windows.Forms.Button();
-		this.groupBox1.SuspendLayout();
-		((System.ComponentModel.ISupportInitialize)this.dgvSearch).BeginInit();
-		this.grpHelp.SuspendLayout();
-		((System.ComponentModel.ISupportInitialize)this.profilePic).BeginInit();
-		base.SuspendLayout();
-		this.groupBox1.Controls.Add(this.cmbPatientStatus);
-		this.groupBox1.Controls.Add(this.lblPatientStatus);
-		this.groupBox1.Controls.Add(this.cmbChambers);
-		this.groupBox1.Controls.Add(this.label4);
-		this.groupBox1.Controls.Add(this.btnReset);
-		this.groupBox1.Controls.Add(this.txtPhone);
-		this.groupBox1.Controls.Add(this.label3);
-		this.groupBox1.Controls.Add(this.txtAddress);
-		this.groupBox1.Controls.Add(this.label2);
-		this.groupBox1.Controls.Add(this.btnSearch);
-		this.groupBox1.Controls.Add(this.txtName);
-		this.groupBox1.Controls.Add(this.label1);
-		this.groupBox1.Font = new System.Drawing.Font("Arial", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-		this.groupBox1.Location = new System.Drawing.Point(10, 10);
-		this.groupBox1.Name = "groupBox1";
-		this.groupBox1.Size = new System.Drawing.Size(1062, 77);
-		this.groupBox1.TabIndex = 0;
-		this.groupBox1.TabStop = false;
-		this.groupBox1.Text = "Quick Search";
-		this.cmbPatientStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-		this.cmbPatientStatus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-		this.cmbPatientStatus.Font = new System.Drawing.Font("Arial", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-		this.cmbPatientStatus.ForeColor = System.Drawing.Color.Black;
-		this.cmbPatientStatus.FormattingEnabled = true;
-		this.cmbPatientStatus.Location = new System.Drawing.Point(100, 48);
-		this.cmbPatientStatus.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-		this.cmbPatientStatus.Name = "cmbPatientStatus";
-		this.cmbPatientStatus.Size = new System.Drawing.Size(150, 24);
-		this.cmbPatientStatus.TabIndex = 4;
-		this.cmbPatientStatus.MouseEnter += new System.EventHandler(cmbPatientStatus_MouseEnter);
-		this.cmbPatientStatus.MouseLeave += new System.EventHandler(cmbPatientStatus_MouseLeave);
-		this.lblPatientStatus.AutoSize = true;
-		this.lblPatientStatus.Location = new System.Drawing.Point(8, 53);
-		this.lblPatientStatus.Name = "lblPatientStatus";
-		this.lblPatientStatus.Size = new System.Drawing.Size(91, 16);
-		this.lblPatientStatus.TabIndex = 64;
-		this.lblPatientStatus.Text = "Patient Status";
-		this.cmbChambers.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-		this.cmbChambers.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-		this.cmbChambers.Font = new System.Drawing.Font("Arial", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-		this.cmbChambers.ForeColor = System.Drawing.Color.Black;
-		this.cmbChambers.FormattingEnabled = true;
-		this.cmbChambers.Location = new System.Drawing.Point(394, 46);
-		this.cmbChambers.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-		this.cmbChambers.Name = "cmbChambers";
-		this.cmbChambers.Size = new System.Drawing.Size(258, 24);
-		this.cmbChambers.TabIndex = 5;
-		this.cmbChambers.MouseEnter += new System.EventHandler(cmbChambers_MouseEnter);
-		this.cmbChambers.MouseLeave += new System.EventHandler(cmbChambers_MouseLeave);
-		this.label4.AutoSize = true;
-		this.label4.Location = new System.Drawing.Point(290, 51);
-		this.label4.Name = "label4";
-		this.label4.Size = new System.Drawing.Size(60, 16);
-		this.label4.TabIndex = 12;
-		this.label4.Text = "Chamber";
-		this.btnReset.Font = new System.Drawing.Font("Arial", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-		this.btnReset.Location = new System.Drawing.Point(937, 45);
-		this.btnReset.Name = "btnReset";
-		this.btnReset.Size = new System.Drawing.Size(118, 25);
-		this.btnReset.TabIndex = 7;
-		this.btnReset.Text = "&Reset";
-		this.btnReset.UseVisualStyleBackColor = true;
-		this.btnReset.Click += new System.EventHandler(btnReset_Click);
-		this.btnReset.MouseEnter += new System.EventHandler(btnReset_MouseEnter);
-		this.btnReset.MouseLeave += new System.EventHandler(btnReset_MouseLeave);
-		this.txtPhone.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-		this.txtPhone.Location = new System.Drawing.Point(778, 18);
-		this.txtPhone.Name = "txtPhone";
-		this.txtPhone.Size = new System.Drawing.Size(143, 22);
-		this.txtPhone.TabIndex = 3;
-		this.txtPhone.TextChanged += new System.EventHandler(txtPhone_TextChanged);
-		this.txtPhone.MouseEnter += new System.EventHandler(txtPhone_MouseEnter);
-		this.txtPhone.MouseLeave += new System.EventHandler(txtPhone_MouseLeave);
-		this.label3.AutoSize = true;
-		this.label3.Location = new System.Drawing.Point(674, 21);
-		this.label3.Name = "label3";
-		this.label3.Size = new System.Drawing.Size(94, 16);
-		this.label3.TabIndex = 7;
-		this.label3.Text = "Phone Number";
-		this.txtAddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-		this.txtAddress.Location = new System.Drawing.Point(393, 18);
-		this.txtAddress.Name = "txtAddress";
-		this.txtAddress.Size = new System.Drawing.Size(255, 22);
-		this.txtAddress.TabIndex = 2;
-		this.txtAddress.TextChanged += new System.EventHandler(txtAddress_TextChanged);
-		this.txtAddress.MouseEnter += new System.EventHandler(txtAddress_MouseEnter);
-		this.txtAddress.MouseLeave += new System.EventHandler(txtAddress_MouseLeave);
-		this.label2.AutoSize = true;
-		this.label2.Location = new System.Drawing.Point(289, 21);
-		this.label2.Name = "label2";
-		this.label2.Size = new System.Drawing.Size(100, 16);
-		this.label2.TabIndex = 5;
-		this.label2.Text = "Patient Address";
-		this.btnSearch.Font = new System.Drawing.Font("Arial", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-		this.btnSearch.Location = new System.Drawing.Point(937, 15);
-		this.btnSearch.Name = "btnSearch";
-		this.btnSearch.Size = new System.Drawing.Size(118, 25);
-		this.btnSearch.TabIndex = 6;
-		this.btnSearch.Text = "S&earch";
-		this.btnSearch.UseVisualStyleBackColor = true;
-		this.btnSearch.Click += new System.EventHandler(btnSearch_Click);
-		this.btnSearch.MouseEnter += new System.EventHandler(btnSearch_MouseEnter);
-		this.btnSearch.MouseLeave += new System.EventHandler(btnSearch_MouseLeave);
-		this.txtName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-		this.txtName.Location = new System.Drawing.Point(99, 18);
-		this.txtName.Name = "txtName";
-		this.txtName.Size = new System.Drawing.Size(153, 22);
-		this.txtName.TabIndex = 1;
-		this.txtName.TextChanged += new System.EventHandler(txtName_TextChanged);
-		this.txtName.KeyDown += new System.Windows.Forms.KeyEventHandler(txtName_KeyDown);
-		this.txtName.MouseEnter += new System.EventHandler(txtName_MouseEnter);
-		this.txtName.MouseLeave += new System.EventHandler(txtName_MouseLeave);
-		this.label1.AutoSize = true;
-		this.label1.Location = new System.Drawing.Point(9, 21);
-		this.label1.Name = "label1";
-		this.label1.Size = new System.Drawing.Size(87, 16);
-		this.label1.TabIndex = 2;
-		this.label1.Text = "Patient Name";
-		this.dgvSearch.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-		this.dgvSearch.Location = new System.Drawing.Point(13, 95);
-		this.dgvSearch.MultiSelect = false;
-		this.dgvSearch.Name = "dgvSearch";
-		this.dgvSearch.ReadOnly = true;
-		this.dgvSearch.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-		this.dgvSearch.Size = new System.Drawing.Size(924, 347);
-		this.dgvSearch.TabIndex = 9;
-		this.dgvSearch.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(dgvSearch_CellContentClick);
-		this.dgvSearch.ColumnHeaderMouseClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(dgvSearch_ColumnHeaderMouseClick);
-		this.dgvSearch.ColumnSortModeChanged += new System.Windows.Forms.DataGridViewColumnEventHandler(dgvSearch_ColumnSortModeChanged);
-		this.dgvSearch.RowEnter += new System.Windows.Forms.DataGridViewCellEventHandler(dgvSearch_RowEnter);
-		this.dgvSearch.DoubleClick += new System.EventHandler(dgvSearch_DoubleClick);
-		this.dgvSearch.KeyDown += new System.Windows.Forms.KeyEventHandler(dgvSearch_KeyDown);
-		this.splitter1.Location = new System.Drawing.Point(0, 0);
-		this.splitter1.Name = "splitter1";
-		this.splitter1.Size = new System.Drawing.Size(3, 499);
-		this.splitter1.TabIndex = 2;
-		this.splitter1.TabStop = false;
-		this.grpHelp.Controls.Add(this.lblHelp);
-		this.grpHelp.Location = new System.Drawing.Point(11, 445);
-		this.grpHelp.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-		this.grpHelp.Name = "grpHelp";
-		this.grpHelp.Padding = new System.Windows.Forms.Padding(3, 4, 3, 4);
-		this.grpHelp.Size = new System.Drawing.Size(1061, 49);
-		this.grpHelp.TabIndex = 63;
-		this.grpHelp.TabStop = false;
-		this.lblHelp.Dock = System.Windows.Forms.DockStyle.Fill;
-		this.lblHelp.Font = new System.Drawing.Font("Arial", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-		this.lblHelp.ForeColor = System.Drawing.SystemColors.HotTrack;
-		this.lblHelp.Location = new System.Drawing.Point(3, 17);
-		this.lblHelp.Name = "lblHelp";
-		this.lblHelp.Size = new System.Drawing.Size(1055, 28);
-		this.lblHelp.TabIndex = 0;
-		this.lblHelp.Text = "Move cursor on different options to view help here.";
-		this.profilePic.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-		this.profilePic.Location = new System.Drawing.Point(942, 96);
-		this.profilePic.Name = "profilePic";
-		this.profilePic.Size = new System.Drawing.Size(128, 147);
-		this.profilePic.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-		this.profilePic.TabIndex = 64;
-		this.profilePic.TabStop = false;
-		this.btnAddPatient.Font = new System.Drawing.Font("Arial", 9.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-		this.btnAddPatient.Location = new System.Drawing.Point(949, 95);
-		this.btnAddPatient.Name = "btnAddPatient";
-		this.btnAddPatient.Size = new System.Drawing.Size(118, 25);
-		this.btnAddPatient.TabIndex = 8;
-		this.btnAddPatient.Text = "Add Patient";
-		this.btnAddPatient.UseVisualStyleBackColor = true;
-		this.btnAddPatient.Visible = false;
-		this.btnAddPatient.Click += new System.EventHandler(btnAddPatient_Click);
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-		this.BackColor = System.Drawing.Color.Lavender;
-		base.ClientSize = new System.Drawing.Size(1078, 499);
-		base.Controls.Add(this.btnAddPatient);
-		base.Controls.Add(this.profilePic);
-		base.Controls.Add(this.grpHelp);
-		base.Controls.Add(this.splitter1);
-		base.Controls.Add(this.dgvSearch);
-		base.Controls.Add(this.groupBox1);
-		base.MaximizeBox = false;
-		base.MinimizeBox = false;
-		base.Name = "frmSearch";
-		base.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-		this.Text = "My Clinic";
-		base.Activated += new System.EventHandler(frmSearch_Activated);
-		this.groupBox1.ResumeLayout(false);
-		this.groupBox1.PerformLayout();
-		((System.ComponentModel.ISupportInitialize)this.dgvSearch).EndInit();
-		this.grpHelp.ResumeLayout(false);
-		((System.ComponentModel.ISupportInitialize)this.profilePic).EndInit();
-		base.ResumeLayout(false);
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.cmbPatientStatus = new System.Windows.Forms.ComboBox();
+            this.lblPatientStatus = new System.Windows.Forms.Label();
+            this.cmbChambers = new System.Windows.Forms.ComboBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.btnReset = new System.Windows.Forms.Button();
+            this.txtPhone = new System.Windows.Forms.TextBox();
+            this.label3 = new System.Windows.Forms.Label();
+            this.txtAddress = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
+            this.btnSearch = new System.Windows.Forms.Button();
+            this.txtName = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.dgvSearch = new System.Windows.Forms.DataGridView();
+            this.splitter1 = new System.Windows.Forms.Splitter();
+            this.grpHelp = new System.Windows.Forms.GroupBox();
+            this.lblHelp = new System.Windows.Forms.Label();
+            this.profilePic = new System.Windows.Forms.PictureBox();
+            this.btnAddPatient = new System.Windows.Forms.Button();
+            this.groupBox1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSearch)).BeginInit();
+            this.grpHelp.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.profilePic)).BeginInit();
+            this.SuspendLayout();
+            // 
+            // groupBox1
+            // 
+            this.groupBox1.Controls.Add(this.cmbPatientStatus);
+            this.groupBox1.Controls.Add(this.lblPatientStatus);
+            this.groupBox1.Controls.Add(this.cmbChambers);
+            this.groupBox1.Controls.Add(this.label4);
+            this.groupBox1.Controls.Add(this.btnReset);
+            this.groupBox1.Controls.Add(this.txtPhone);
+            this.groupBox1.Controls.Add(this.label3);
+            this.groupBox1.Controls.Add(this.txtAddress);
+            this.groupBox1.Controls.Add(this.label2);
+            this.groupBox1.Controls.Add(this.btnSearch);
+            this.groupBox1.Controls.Add(this.txtName);
+            this.groupBox1.Controls.Add(this.label1);
+            this.groupBox1.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBox1.Location = new System.Drawing.Point(13, 12);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox1.Size = new System.Drawing.Size(1416, 95);
+            this.groupBox1.TabIndex = 0;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "Quick Search";
+            // 
+            // cmbPatientStatus
+            // 
+            this.cmbPatientStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbPatientStatus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cmbPatientStatus.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbPatientStatus.ForeColor = System.Drawing.Color.Black;
+            this.cmbPatientStatus.FormattingEnabled = true;
+            this.cmbPatientStatus.Location = new System.Drawing.Point(133, 59);
+            this.cmbPatientStatus.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.cmbPatientStatus.Name = "cmbPatientStatus";
+            this.cmbPatientStatus.Size = new System.Drawing.Size(199, 26);
+            this.cmbPatientStatus.TabIndex = 4;
+            this.cmbPatientStatus.MouseEnter += new System.EventHandler(this.cmbPatientStatus_MouseEnter);
+            this.cmbPatientStatus.MouseLeave += new System.EventHandler(this.cmbPatientStatus_MouseLeave);
+            // 
+            // lblPatientStatus
+            // 
+            this.lblPatientStatus.AutoSize = true;
+            this.lblPatientStatus.Location = new System.Drawing.Point(11, 65);
+            this.lblPatientStatus.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblPatientStatus.Name = "lblPatientStatus";
+            this.lblPatientStatus.Size = new System.Drawing.Size(109, 19);
+            this.lblPatientStatus.TabIndex = 64;
+            this.lblPatientStatus.Text = "Patient Status";
+            // 
+            // cmbChambers
+            // 
+            this.cmbChambers.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbChambers.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cmbChambers.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbChambers.ForeColor = System.Drawing.Color.Black;
+            this.cmbChambers.FormattingEnabled = true;
+            this.cmbChambers.Location = new System.Drawing.Point(525, 57);
+            this.cmbChambers.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.cmbChambers.Name = "cmbChambers";
+            this.cmbChambers.Size = new System.Drawing.Size(343, 26);
+            this.cmbChambers.TabIndex = 5;
+            this.cmbChambers.MouseEnter += new System.EventHandler(this.cmbChambers_MouseEnter);
+            this.cmbChambers.MouseLeave += new System.EventHandler(this.cmbChambers_MouseLeave);
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(387, 63);
+            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(76, 19);
+            this.label4.TabIndex = 12;
+            this.label4.Text = "Chamber";
+            // 
+            // btnReset
+            // 
+            this.btnReset.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnReset.Location = new System.Drawing.Point(1249, 55);
+            this.btnReset.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnReset.Name = "btnReset";
+            this.btnReset.Size = new System.Drawing.Size(157, 31);
+            this.btnReset.TabIndex = 7;
+            this.btnReset.Text = "&Reset";
+            this.btnReset.UseVisualStyleBackColor = true;
+            this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
+            this.btnReset.MouseEnter += new System.EventHandler(this.btnReset_MouseEnter);
+            this.btnReset.MouseLeave += new System.EventHandler(this.btnReset_MouseLeave);
+            // 
+            // txtPhone
+            // 
+            this.txtPhone.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPhone.Location = new System.Drawing.Point(1037, 22);
+            this.txtPhone.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtPhone.Name = "txtPhone";
+            this.txtPhone.Size = new System.Drawing.Size(190, 26);
+            this.txtPhone.TabIndex = 3;
+            this.txtPhone.TextChanged += new System.EventHandler(this.txtPhone_TextChanged);
+            this.txtPhone.MouseEnter += new System.EventHandler(this.txtPhone_MouseEnter);
+            this.txtPhone.MouseLeave += new System.EventHandler(this.txtPhone_MouseLeave);
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(899, 26);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(118, 19);
+            this.label3.TabIndex = 7;
+            this.label3.Text = "Phone Number";
+            // 
+            // txtAddress
+            // 
+            this.txtAddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtAddress.Location = new System.Drawing.Point(524, 22);
+            this.txtAddress.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtAddress.Name = "txtAddress";
+            this.txtAddress.Size = new System.Drawing.Size(339, 26);
+            this.txtAddress.TabIndex = 2;
+            this.txtAddress.TextChanged += new System.EventHandler(this.txtAddress_TextChanged);
+            this.txtAddress.MouseEnter += new System.EventHandler(this.txtAddress_MouseEnter);
+            this.txtAddress.MouseLeave += new System.EventHandler(this.txtAddress_MouseLeave);
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(385, 26);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(123, 19);
+            this.label2.TabIndex = 5;
+            this.label2.Text = "Patient Address";
+            // 
+            // btnSearch
+            // 
+            this.btnSearch.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSearch.Location = new System.Drawing.Point(1249, 18);
+            this.btnSearch.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnSearch.Name = "btnSearch";
+            this.btnSearch.Size = new System.Drawing.Size(157, 31);
+            this.btnSearch.TabIndex = 6;
+            this.btnSearch.Text = "S&earch";
+            this.btnSearch.UseVisualStyleBackColor = true;
+            this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
+            this.btnSearch.MouseEnter += new System.EventHandler(this.btnSearch_MouseEnter);
+            this.btnSearch.MouseLeave += new System.EventHandler(this.btnSearch_MouseLeave);
+            // 
+            // txtName
+            // 
+            this.txtName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtName.Location = new System.Drawing.Point(132, 22);
+            this.txtName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtName.Name = "txtName";
+            this.txtName.Size = new System.Drawing.Size(203, 26);
+            this.txtName.TabIndex = 1;
+            this.txtName.TextChanged += new System.EventHandler(this.txtName_TextChanged);
+            this.txtName.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtName_KeyDown);
+            this.txtName.MouseEnter += new System.EventHandler(this.txtName_MouseEnter);
+            this.txtName.MouseLeave += new System.EventHandler(this.txtName_MouseLeave);
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(12, 26);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(106, 19);
+            this.label1.TabIndex = 2;
+            this.label1.Text = "Patient Name";
+            // 
+            // dgvSearch
+            // 
+            this.dgvSearch.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvSearch.Location = new System.Drawing.Point(17, 117);
+            this.dgvSearch.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dgvSearch.MultiSelect = false;
+            this.dgvSearch.Name = "dgvSearch";
+            this.dgvSearch.ReadOnly = true;
+            this.dgvSearch.RowHeadersWidth = 51;
+            this.dgvSearch.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvSearch.Size = new System.Drawing.Size(1232, 427);
+            this.dgvSearch.TabIndex = 9;
+            this.dgvSearch.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSearch_CellContentClick);
+            this.dgvSearch.ColumnHeaderMouseClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dgvSearch_ColumnHeaderMouseClick);
+            this.dgvSearch.ColumnSortModeChanged += new System.Windows.Forms.DataGridViewColumnEventHandler(this.dgvSearch_ColumnSortModeChanged);
+            this.dgvSearch.RowEnter += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSearch_RowEnter);
+            this.dgvSearch.DoubleClick += new System.EventHandler(this.dgvSearch_DoubleClick);
+            this.dgvSearch.KeyDown += new System.Windows.Forms.KeyEventHandler(this.dgvSearch_KeyDown);
+            // 
+            // splitter1
+            // 
+            this.splitter1.Location = new System.Drawing.Point(0, 0);
+            this.splitter1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.splitter1.Name = "splitter1";
+            this.splitter1.Size = new System.Drawing.Size(4, 614);
+            this.splitter1.TabIndex = 2;
+            this.splitter1.TabStop = false;
+            // 
+            // grpHelp
+            // 
+            this.grpHelp.Controls.Add(this.lblHelp);
+            this.grpHelp.Location = new System.Drawing.Point(15, 548);
+            this.grpHelp.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.grpHelp.Name = "grpHelp";
+            this.grpHelp.Padding = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.grpHelp.Size = new System.Drawing.Size(1415, 60);
+            this.grpHelp.TabIndex = 63;
+            this.grpHelp.TabStop = false;
+            // 
+            // lblHelp
+            // 
+            this.lblHelp.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblHelp.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblHelp.ForeColor = System.Drawing.SystemColors.HotTrack;
+            this.lblHelp.Location = new System.Drawing.Point(4, 20);
+            this.lblHelp.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblHelp.Name = "lblHelp";
+            this.lblHelp.Size = new System.Drawing.Size(1407, 35);
+            this.lblHelp.TabIndex = 0;
+            this.lblHelp.Text = "Move cursor on different options to view help here.";
+            // 
+            // profilePic
+            // 
+            this.profilePic.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.profilePic.Location = new System.Drawing.Point(1262, 156);
+            this.profilePic.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.profilePic.Name = "profilePic";
+            this.profilePic.Size = new System.Drawing.Size(170, 180);
+            this.profilePic.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.profilePic.TabIndex = 64;
+            this.profilePic.TabStop = false;
+            // 
+            // btnAddPatient
+            // 
+            this.btnAddPatient.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAddPatient.Location = new System.Drawing.Point(1265, 117);
+            this.btnAddPatient.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnAddPatient.Name = "btnAddPatient";
+            this.btnAddPatient.Size = new System.Drawing.Size(157, 31);
+            this.btnAddPatient.TabIndex = 8;
+            this.btnAddPatient.Text = "Add Patient";
+            this.btnAddPatient.UseVisualStyleBackColor = true;
+            this.btnAddPatient.Visible = false;
+            this.btnAddPatient.Click += new System.EventHandler(this.btnAddPatient_Click);
+            // 
+            // frmSearch
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.Lavender;
+            this.ClientSize = new System.Drawing.Size(1437, 614);
+            this.Controls.Add(this.btnAddPatient);
+            this.Controls.Add(this.profilePic);
+            this.Controls.Add(this.grpHelp);
+            this.Controls.Add(this.splitter1);
+            this.Controls.Add(this.dgvSearch);
+            this.Controls.Add(this.groupBox1);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.Name = "frmSearch";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "My Clinic";
+            this.Activated += new System.EventHandler(this.frmSearch_Activated);
+            this.groupBox1.ResumeLayout(false);
+            this.groupBox1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSearch)).EndInit();
+            this.grpHelp.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.profilePic)).EndInit();
+            this.ResumeLayout(false);
+
 	}
 }

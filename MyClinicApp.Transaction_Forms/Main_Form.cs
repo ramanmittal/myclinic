@@ -433,7 +433,7 @@ public class Main_Form : Form
 				{
 					frmPatientDetails newform = new frmPatientDetails();
 					newform.MdiParent = this;
-					newform.Show();
+                    newform.Show();
 				}
 			}
 			else
@@ -497,7 +497,31 @@ public class Main_Form : Form
 		return formFound;
 	}
 
-	private void StartTimer()
+    private Form GetFormByType(string FormName)
+    {
+        Form form = null;
+        try
+        {
+            if (base.HasChildren)
+            {
+                Form[] mdiChildren = base.MdiChildren;
+                foreach (Form childForm in mdiChildren)
+                {
+                    if (childForm.GetType().Name == FormName)
+                    {
+                        form = childForm;
+                    }
+                }
+            }
+        }
+        catch (Exception excep)
+        {
+            Helpers.ErrorHandler(excep);
+        }
+        return form;
+    }
+
+    private void StartTimer()
 	{
 		try
 		{

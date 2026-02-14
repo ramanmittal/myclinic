@@ -253,7 +253,13 @@ public class frmPatientDetails : Form
 			if (txtProfilePic.Text.Trim() != string.Empty)
 			{
 				FileInfo finfo = new FileInfo(txtProfilePic.Text);
-				string path = Path.Combine(MiscController.GetMiscItem("ProfilePicPath").Value.ToString(), finfo.Name);
+				var directoryPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "ProfilePics");
+				if (!Directory.Exists(directoryPath))
+				{
+					Directory.CreateDirectory(directoryPath);
+				}
+
+                string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "ProfilePics", finfo.Name);
 				if (File.Exists(path))
 				{
 					MessageBox.Show("File already exists! Thus, cannot overwrite", Helpers.Caption, MessageBoxButtons.OK);
