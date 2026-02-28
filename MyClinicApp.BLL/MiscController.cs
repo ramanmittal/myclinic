@@ -1,20 +1,40 @@
 using MyClinicApp.BO;
 using MyClinicApp.DAL;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace MyClinicApp.BLL;
 
 internal class MiscController
 {
-	public static Misc GetMiscItem(Misc details)
+	private static Dictionary<string, string> list = new Dictionary<string, string>();
+    static MiscController()
+    {
+        var myClinicPath = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData) + "\\MyClinic";
+        list.Add("Database Path", myClinicPath + "\\ClinicDB.mdb" );
+        list.Add("Backup_Path", myClinicPath );
+        list.Add("AudioPath", myClinicPath );
+        list.Add("VideoPath", myClinicPath );
+        list.Add("ProfilePicPath", myClinicPath );
+        list.Add("CertificateTemplatePath", myClinicPath );
+        list.Add("BillTemplatePath", myClinicPath );
+        list.Add("SchoolCertificate", "School.docx" );
+        list.Add("OfficeCertificate", "Office.docx" );
+        list.Add("SchoolCertificateFitness", "SchoolFitness.docx" );
+        list.Add("OfficeCertificateFitness", "OfficeFitness.docx" );
+        list.Add("BillDocumentName", "PatientBill.docx" );
+    }
+    public static Misc GetMiscItem(Misc details)
 	{
-		return MiscDB.GetItem(details);
+        var value = list[details.Key];
+        return new Misc { Key = details.Key, Value = value };
 	}
 
 	public static Misc GetMiscItem(string Key)
 	{
-		Misc details = new Misc();
-		details.Key = Key;
-		return MiscDB.GetItem(details);
+        var value = list[Key];
+        return new Misc { Key = Key, Value = value };
 	}
 
 	public static MiscCollection GetMiscList()
@@ -22,7 +42,12 @@ internal class MiscController
 		return MiscDB.GetList();
 	}
 
-	public static MiscCollection GetMiscList(Misc details)
+    public static List<MiscItem> GetMiscItems()
+    {
+        return list.Select(x => new MiscItem { Key = x.Key, Value = x.Value }).ToList();
+    }
+
+    public static MiscCollection GetMiscList(Misc details)
 	{
 		return MiscDB.GetList(details);
 	}

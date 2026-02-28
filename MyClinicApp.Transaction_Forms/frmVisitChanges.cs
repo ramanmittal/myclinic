@@ -516,11 +516,14 @@ public class frmVisitChanges : Form
 
 	private void dgvVisitPayment_CellContentClick(object sender, DataGridViewCellEventArgs e)
 	{
-		VisitChangesID = Convert.ToInt32(dgvVisitPayment.Rows[dgvVisitPayment.SelectedRows[0].Index].Cells[0].Value);
-		InsertMode = false;
-		cmbPaymentMode.SelectedValue = Convert.ToInt32(dgvVisitPayment.Rows[dgvVisitPayment.SelectedRows[0].Index].Cells[3].Value);
-		txtPaid.Text = Convert.ToString(dgvVisitPayment.Rows[dgvVisitPayment.SelectedRows[0].Index].Cells[5].Value);
-		txtUpdateDate.Text = Convert.ToString(dgvVisitPayment.Rows[dgvVisitPayment.SelectedRows[0].Index].Cells[7].Value);
+		if (dgvVisitPayment.SelectedRows.Count !=0 && dgvVisitPayment.Rows.Count !=0)
+		{
+			VisitChangesID = Convert.ToInt32(dgvVisitPayment.Rows[dgvVisitPayment.SelectedRows[0].Index].Cells[0].Value);
+			InsertMode = false;
+			cmbPaymentMode.SelectedValue = Convert.ToInt32(dgvVisitPayment.Rows[dgvVisitPayment.SelectedRows[0].Index].Cells[3].Value);
+			txtPaid.Text = Convert.ToString(dgvVisitPayment.Rows[dgvVisitPayment.SelectedRows[0].Index].Cells[5].Value);
+			txtUpdateDate.Text = Convert.ToString(dgvVisitPayment.Rows[dgvVisitPayment.SelectedRows[0].Index].Cells[7].Value); 
+		}
 	}
 
 	private void btnAddNew_Click(object sender, EventArgs e)

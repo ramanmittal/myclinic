@@ -97,6 +97,7 @@ public class frmDiagnosis : Form
 			if (visitdigcollect.Count <= 0 || !IsLoad)
 			{
 				visitdigcollect.Add(new VisitDiagnosis(0, -100, Main_Form.PatientId, 0));
+				//visitdigcollect.Add(new VisitDiagnosis(0, 0, Main_Form.PatientId, 0));
 			}
 			dgvDiagnosis.DataSource = null;
 			dgvDiagnosis.DataSource = visitdigcollect;

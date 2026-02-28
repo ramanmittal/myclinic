@@ -357,7 +357,6 @@ internal class Helpers
 
 	public static bool ValidateDate(object value)
 	{
-		bool valid = true;
 		string CurrentFormat = Application.CurrentCulture.DateTimeFormat.ShortDatePattern.Replace("/", Application.CurrentCulture.DateTimeFormat.DateSeparator);
 		DateTime Test;
 		return DateTime.TryParseExact(value.ToString(), CurrentFormat, null, DateTimeStyles.None, out Test);

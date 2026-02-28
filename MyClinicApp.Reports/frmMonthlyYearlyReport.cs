@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Reflection;
+using System.Threading;
 using System.Windows.Forms;
 using MyClinicApp.BLL;
 using MyClinicApp.BO;
@@ -17,8 +18,10 @@ public class frmMonthlyYearlyReport : Form
 	private Patient patientDetails = new Patient();
 
 	private IContainer components = null;
+    private Thread reportThread;
+    private volatile bool cancelRequested = false;
 
-	private GroupBox groupBox1;
+    private GroupBox groupBox1;
 
 	private TextBox txtStartDate;
 
@@ -78,6 +81,19 @@ public class frmMonthlyYearlyReport : Form
 	{
 		try
 		{
+			// Signal cooperative cancellation and update UI without blocking
+			if (reportThread != null && reportThread.IsAlive)
+			{
+				cancelRequested = true;
+				btnCancel.Enabled = false; // avoid repeated clicks
+				lblStatus.Text = "Cancelling...";
+
+				// Do NOT wait on the worker here (avoids deadlock). Worker will finish cooperatively
+				// and will close the form in its finally block if cancelRequested is true.
+				return;
+			}
+
+			// No report running, just close
 			Close();
 		}
 		catch (Exception excep)
@@ -144,7 +160,12 @@ public class frmMonthlyYearlyReport : Form
 			wordApplication.Visible = true;
 			SetProgress(1, isComplete: true);
 		}
-		catch (Exception excep)
+        catch (OperationCanceledException)
+        {
+            // propagate to worker thread so cancel is handled there
+            throw;
+        }
+        catch (Exception excep)
 		{
 			Helpers.ErrorHandler(excep);
 		}
@@ -241,7 +262,12 @@ public class frmMonthlyYearlyReport : Form
 			excelApplication.Visible = true;
 			SetProgress(1, isComplete: true);
 		}
-		catch (Exception excep)
+        catch (OperationCanceledException)
+        {
+            // propagate to worker thread so cancel is handled there
+            throw;
+        }
+        catch (Exception excep)
 		{
 			Helpers.ErrorHandler(excep);
 		}
@@ -295,7 +321,12 @@ public class frmMonthlyYearlyReport : Form
 			wordApplication.Visible = true;
 			SetProgress(1, isComplete: true);
 		}
-		catch (Exception excep)
+        catch (OperationCanceledException)
+        {
+            // propagate to worker thread so cancel is handled there
+            throw;
+        }
+        catch (Exception excep)
 		{
 			Helpers.ErrorHandler(excep);
 		}
@@ -324,6 +355,22 @@ public class frmMonthlyYearlyReport : Form
 
 	private void SetProgress(int SetValue, bool isComplete)
 	{
+		// If call comes from a background thread, check for cancellation first and marshal to UI thread asynchronously.
+		if (InvokeRequired)
+		{
+			// If cancellation was requested, throw on the background thread so caller can observe it.
+			if (cancelRequested)
+			{
+				// Let caller observe cancellation quickly
+				throw new OperationCanceledException();
+			}
+
+			Invoke((Action)(() => SetProgress(SetValue, isComplete)));
+			return;
+		}
+
+		
+		// Running on UI thread — safe to update controls.
 		if (pgStatus.Value + SetValue >= pgStatus.Maximum)
 		{
 			pgStatus.Value = 1;
@@ -342,31 +389,119 @@ public class frmMonthlyYearlyReport : Form
 
 	private void btnGenerateReport_Click_1(object sender, EventArgs e)
 	{
-		if (rdbYearlyReport.Checked)
+		try
 		{
-			if (rdbYearlyWordReport.Checked)
+			// Prevent double start
+			if (reportThread != null && reportThread.IsAlive)
 			{
-				GenerateYearlyReportWord();
+				return;
 			}
-			else
+
+			// Reset cancellation and update UI
+			cancelRequested = false;
+			btnGenerateReport.Enabled = false;
+			btnCancel.Enabled = true;
+			lblStatus.Text = "Preparing report...";
+
+			// Create STA thread for Office COM automation
+			Thread worker = new Thread(() =>
 			{
-				GenerateYearlyReportExcel();
-			}
+				try
+				{
+					// Execute selected report. Methods call SetProgress repeatedly so cancellation is cooperative.
+					if (rdbYearlyReport.Checked)
+					{
+						if (rdbYearlyWordReport.Checked)
+						{
+							GenerateYearlyReportWord();
+						}
+						else
+						{
+							GenerateYearlyReportExcel();
+						}
+					}
+					else if (rdbMonthlyReport.Checked)
+					{
+						GenerateMonthlyReport();
+					}
+					else if (rdbMonthlyConciseReport.Checked)
+					{
+						if (rdbDate.Checked)
+						{
+							GenerateMonthlyConciseDateReport();
+						}
+						else
+						{
+							GenerateMonthlyConciseNameReport();
+						}
+					}
+				}
+                catch (OperationCanceledException)
+                {
+                    // cancellation requested — swallow silently
+                }
+                catch (ThreadAbortException)
+				{
+					// aborted thread — swallow
+				}
+				catch (Exception excep)
+				{
+					// marshal error handling back to UI thread asynchronously
+					if (IsHandleCreated)
+					{
+						BeginInvoke((Action)(() => Helpers.ErrorHandler(excep)));
+					}
+					else
+					{
+						Helpers.ErrorHandler(excep);
+					}
+				}
+				finally
+				{
+					// Update UI controls on the UI thread asynchronously
+					if (IsHandleCreated)
+					{
+						BeginInvoke((Action)(() =>
+						{
+							btnGenerateReport.Enabled = true;
+							btnCancel.Enabled = true;
+							SetProgress(0, isComplete: true);
+						}));
+					}
+					else
+					{
+						// If handle not created, try direct (form is closing/disposed)
+						try
+						{
+							btnGenerateReport.Enabled = true;
+							btnCancel.Enabled = true;
+							SetProgress(0, isComplete: true);
+						}
+						catch { }
+					}
+
+					// If cancellation requested, close the form (marshal asynchronously)
+					if (cancelRequested && IsHandleCreated)
+					{
+						BeginInvoke((Action)(() => Close()));
+					}
+				}
+			})
+			{
+				IsBackground = true
+			};
+
+			// Required for Office COM
+			worker.SetApartmentState(ApartmentState.STA);
+			reportThread = worker;
+			worker.Start();
 		}
-		if (rdbMonthlyReport.Checked)
+		catch (Exception excep)
 		{
-			GenerateMonthlyReport();
-		}
-		if (rdbMonthlyConciseReport.Checked)
-		{
-			if (rdbDate.Checked)
-			{
-				GenerateMonthlyConciseDateReport();
-			}
-			else
-			{
-				GenerateMonthlyConciseNameReport();
-			}
+			Helpers.ErrorHandler(excep);
+			// ensure UI reset on error
+			btnGenerateReport.Enabled = true;
+			btnCancel.Enabled = true;
 		}
 	}
 
@@ -456,7 +591,12 @@ public class frmMonthlyYearlyReport : Form
 			wordApplication.Visible = true;
 			SetProgress(1, isComplete: true);
 		}
-		catch (Exception excep)
+        catch (OperationCanceledException)
+        {
+            // propagate to worker thread so cancel is handled there
+            throw;
+        }
+        catch (Exception excep)
 		{
 			Helpers.ErrorHandler(excep);
 		}
@@ -514,7 +654,12 @@ public class frmMonthlyYearlyReport : Form
 			wordApplication.Visible = true;
 			SetProgress(1, isComplete: true);
 		}
-		catch (Exception excep)
+        catch (OperationCanceledException)
+        {
+            // propagate to worker thread so cancel is handled there
+            throw;
+        }
+        catch (Exception excep)
 		{
 			Helpers.ErrorHandler(excep);
 		}

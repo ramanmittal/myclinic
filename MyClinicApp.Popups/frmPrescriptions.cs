@@ -1,10 +1,13 @@
-using System;
-using System.ComponentModel;
-using System.Drawing;
-using System.Windows.Forms;
 using MyClinicApp.BLL;
 using MyClinicApp.BO;
 using MyClinicApp.Transaction_Forms;
+using System;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
 namespace MyClinicApp.Popups;
 
@@ -57,7 +60,12 @@ public class frmPrescriptions : Form
 		{
 			PrescriptionPerVisitCollection Newprescrippervisit = new PrescriptionPerVisitCollection();
 			PrescriptionPerVisitCollection prescrippervisit = (PrescriptionPerVisitCollection)dgvPrescription.DataSource;
-			if (Main_Form.prescriptionlist_CalledFrom == "VisitEntry")
+            if (prescrippervisit != null && prescrippervisit.Any(x => x.MedId == 0))
+            {
+                MessageBox.Show("Please Select Medicine.", Helpers.Caption, MessageBoxButtons.OK);
+				return;
+            }
+            if (Main_Form.prescriptionlist_CalledFrom == "VisitEntry")
 			{
 				Main_Form.PatentPrice = 0;
 			}
@@ -67,28 +75,31 @@ public class frmPrescriptions : Form
 			}
 			foreach (PrescriptionperVisit precrip in prescrippervisit)
 			{
-				Medicine NewMed = MedicineController.GetMedicine(precrip.MedId);
-				if (NewMed.MedType == "1")
-				{
-					if (Convert.ToInt32(NewMed.Quantity) < Convert.ToInt32(precrip.Dose))
-					{
-						MessageBox.Show("Medicine " + NewMed.MedName + "(" + NewMed.MedCode + ") is limited in Stock, available quantity (" + NewMed.Quantity + ")." + Environment.NewLine + "Thus, please change the dose to continue.", "My Clinic App", MessageBoxButtons.OK);
-						return;
-					}
-					if (Main_Form.prescriptionlist_CalledFrom == "VisitEntry")
-					{
-						Main_Form.PatentPrice += Convert.ToInt32(NewMed.Price) * Convert.ToInt32(precrip.Dose);
-					}
-					else
-					{
-						Main_Form.PatentPrice_Changes += Convert.ToInt32(NewMed.Price) * Convert.ToInt32(precrip.Dose);
-					}
-				}
-				if (precrip.Dose != "0" && precrip.Dose != string.Empty)
-				{
-					Newprescrippervisit.Add(precrip);
-				}
-			}
+                if (precrip.MedId != 0)
+                {
+                    Medicine NewMed = MedicineController.GetMedicine(precrip.MedId);
+                    if (NewMed.MedType == "1")
+                    {
+                        if (Convert.ToInt32(NewMed.Quantity) < Convert.ToInt32(precrip.Dose))
+                        {
+                            MessageBox.Show("Medicine " + NewMed.MedName + "(" + NewMed.MedCode + ") is limited in Stock, available quantity (" + NewMed.Quantity + ")." + Environment.NewLine + "Thus, please change the dose to continue.", "My Clinic App", MessageBoxButtons.OK);
+                            return;
+                        }
+                        if (Main_Form.prescriptionlist_CalledFrom == "VisitEntry")
+                        {
+                            Main_Form.PatentPrice += Convert.ToInt32(NewMed.Price) * Convert.ToInt32(precrip.Dose);
+                        }
+                        else
+                        {
+                            Main_Form.PatentPrice_Changes += Convert.ToInt32(NewMed.Price) * Convert.ToInt32(precrip.Dose);
+                        }
+                    }
+                    if (precrip.Dose != "0" && precrip.Dose != string.Empty)
+                    {
+                        Newprescrippervisit.Add(precrip);
+                    }
+                }
+            }
 			if (Main_Form.prescriptionlist_CalledFrom == "VisitEntry")
 			{
 				Main_Form.prescriptionlist = Newprescrippervisit;
@@ -106,22 +117,7 @@ public class frmPrescriptions : Form
 		}
 	}
 
-	private void dgvPrescription_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
-	{
-		try
-		{
-			if (e.Control is DataGridViewComboBoxEditingControl)
-			{
-				((ComboBox)e.Control).DropDownStyle = ComboBoxStyle.DropDown;
-				((ComboBox)e.Control).AutoCompleteSource = AutoCompleteSource.ListItems;
-				((ComboBox)e.Control).AutoCompleteMode = AutoCompleteMode.Suggest;
-			}
-		}
-		catch (Exception excep)
-		{
-			Helpers.ErrorHandler(excep);
-		}
-	}
+	
 
 	private void btnAddRow_Click(object sender, EventArgs e)
 	{
@@ -148,11 +144,12 @@ public class frmPrescriptions : Form
 				{
 					prescrippervisit = new PrescriptionPerVisitCollection();
 				}
-				prescrippervisit.Add(new PrescriptionperVisit(0, Main_Form.PatientId, 0, 0, 1, string.Empty));
+				prescrippervisit.Add(new PrescriptionperVisit(0, Main_Form.PatientId, 0, 0, 0, string.Empty));
 			}
 			dgvPrescription.DataSource = null;
 			dgvPrescription.DataSource = prescrippervisit;
-			for (int iCol = 0; iCol <= dgvPrescription.Columns.Count - 1; iCol++)
+            dgvPrescription.DataError += new DataGridViewDataErrorEventHandler(dataGridView1_DataError);
+            for (int iCol = 0; iCol <= dgvPrescription.Columns.Count - 1; iCol++)
 			{
 				dgvPrescription.Columns[iCol].Visible = false;
 			}
@@ -176,7 +173,8 @@ public class frmPrescriptions : Form
 			txtDosage.Width = Convert.ToInt32((double)dgvPrescription.Width * 0.2);
 			txtDosage.HeaderText = "Dose";
 			txtDosage.DataPropertyName = "Dose";
-			dgvPrescription.Columns.Add(txtDosage);
+
+            dgvPrescription.Columns.Add(txtDosage);
 		}
 		catch (Exception excep)
 		{
@@ -184,7 +182,114 @@ public class frmPrescriptions : Form
 		}
 	}
 
-	private void btnRemoveRow_Click(object sender, EventArgs e)
+    private void dgvPrescription_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
+    {
+        try
+        {
+            // ComboBox editor setup (existing)
+            if (e.Control is DataGridViewComboBoxEditingControl)
+            {
+                ((ComboBox)e.Control).DropDownStyle = ComboBoxStyle.DropDown;
+                ((ComboBox)e.Control).AutoCompleteSource = AutoCompleteSource.ListItems;
+                ((ComboBox)e.Control).AutoCompleteMode = AutoCompleteMode.Suggest;
+            }
+
+            // If the editing control is a TextBox and the current column is the Dose column,
+            // attach KeyPress and Validating handlers to allow only whole numbers.
+            if (e.Control is TextBox tb && dgvPrescription.CurrentCell != null)
+            {
+                int colIndex = dgvPrescription.CurrentCell.ColumnIndex;
+                var col = dgvPrescription.Columns[colIndex];
+                // Identify Dose column by DataPropertyName or HeaderText
+                if (string.Equals(col.DataPropertyName, "Dose", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(col.HeaderText, "Dose", StringComparison.OrdinalIgnoreCase))
+                {
+                    // detach first to avoid multiple subscriptions
+                    tb.KeyPress -= DoseTextBox_KeyPress;
+                    tb.KeyPress += DoseTextBox_KeyPress;
+
+                    tb.Validating -= DoseTextBox_Validating;
+                    tb.Validating += DoseTextBox_Validating;
+                }
+                else
+                {
+                    // ensure handlers removed for other columns
+                    tb.KeyPress -= DoseTextBox_KeyPress;
+                    tb.Validating -= DoseTextBox_Validating;
+                }
+            }
+        }
+        catch (Exception excep)
+        {
+            Helpers.ErrorHandler(excep);
+        }
+    }
+
+    // Validate that entered value is a whole number (>= 0)
+    private void DoseTextBox_Validating(object sender, CancelEventArgs e)
+    {
+        try
+        {
+            TextBox tb = sender as TextBox;
+            if (tb == null)
+            {
+                return;
+            }
+            string text = (tb.Text ?? string.Empty).Trim();
+            if (text == string.Empty)
+            {
+                // allow empty - will be treated as zero or ignored later; if you want to require value, change this behavior
+                return;
+            }
+            if (!int.TryParse(text, out int val) || val < 0)
+            {
+                MessageBox.Show("Dose must be a whole number (0 or greater).", "My Clinic App", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                e.Cancel = true;
+            }
+        }
+        catch (Exception ex)
+        {
+            Helpers.ErrorHandler(ex);
+        }
+    }
+
+    // Allow only digits and control characters (no decimals, no negatives)
+    private void DoseTextBox_KeyPress(object sender, KeyPressEventArgs e)
+    {
+        try
+        {
+            char ch = e.KeyChar;
+            if (char.IsControl(ch))
+            {
+                return;
+            }
+            if (char.IsDigit(ch))
+            {
+                return;
+            }
+            // block everything else
+            e.Handled = true;
+        }
+        catch (Exception ex)
+        {
+            Helpers.ErrorHandler(ex);
+        }
+    }
+
+    private void dataGridView1_DataError(object sender, DataGridViewDataErrorEventArgs e)
+    {
+        // Log the error if you want to debug it
+        Debug.WriteLine($"Error occurred at Row: {e.RowIndex}, Column: {e.ColumnIndex}");
+        Debug.WriteLine($"Message: {e.Exception.Message}");
+
+        // Prevent the default error dialog from showing
+        e.ThrowException = false;
+
+        // Optional: Keep the user in the cell until they fix it
+        // e.Cancel = true;
+    }
+
+    private void btnRemoveRow_Click(object sender, EventArgs e)
 	{
 		try
 		{

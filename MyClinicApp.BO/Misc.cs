@@ -10,3 +10,10 @@ internal class Misc
 
 	public bool Active { get; set; }
 }
+
+internal class MiscItem
+{
+    public string Key { get; set; }
+
+    public string Value { get; set; }
+}

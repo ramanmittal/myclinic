@@ -32,6 +32,8 @@ public class Main_Form : Form
 
     private ToolStripMenuItem mnuSpecialFunctions;
 
+	private ToolStripMenuItem mnuAddPaymentMode;
+
 	private ToolStripMenuItem mnuAddMedicine;
 
 	private ToolStripMenuItem mnuAddHoliday;
@@ -54,8 +56,10 @@ public class Main_Form : Form
 	private ToolStripMenuItem mnuSettings;
 
 	private ToolStripMenuItem mnuStartUpPaths;
+    private ToolStripMenuItem mnuAddDiagnosis;
+    private ToolStripMenuItem mnuAddPrescription;
 
-	private ToolStripMenuItem mnuStartUpPath;
+    private ToolStripMenuItem mnuStartUpPath;
 
 	private ToolStripMenuItem mnuPatientBill;
 
@@ -145,7 +149,10 @@ public class Main_Form : Form
 		this.mnuVisitEntry = new System.Windows.Forms.ToolStripMenuItem();
 		this.mnuSpecialFunctions = new System.Windows.Forms.ToolStripMenuItem();
 		this.mnuAddMedicine = new System.Windows.Forms.ToolStripMenuItem();
-		this.mnuAddHoliday = new System.Windows.Forms.ToolStripMenuItem();
+		this.mnuAddPaymentMode = new System.Windows.Forms.ToolStripMenuItem();
+        this.mnuAddDiagnosis = new System.Windows.Forms.ToolStripMenuItem();
+        this.mnuAddPrescription = new System.Windows.Forms.ToolStripMenuItem();
+        this.mnuAddHoliday = new System.Windows.Forms.ToolStripMenuItem();
 		this.mnuMiscellaneous = new System.Windows.Forms.ToolStripMenuItem();
 		this.mnuSettings = new System.Windows.Forms.ToolStripMenuItem();
 		this.mnuStartUpPaths = new System.Windows.Forms.ToolStripMenuItem();
@@ -204,15 +211,32 @@ public class Main_Form : Form
 		this.mnuVisitEntry.Size = new System.Drawing.Size(81, 23);
 		this.mnuVisitEntry.Text = "&Visit Entry";
 		this.mnuVisitEntry.Click += new System.EventHandler(mnuVisitEntry_Click);
-		this.mnuSpecialFunctions.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[5] { this.mnuAddMedicine, this.mnuAddHoliday, this.mnuMiscellaneous, this.mnuSettings, this.mnuStartUpPaths });
+        this.mnuSpecialFunctions.DropDownItems.AddRange(new ToolStripItem[7] { this.mnuAddPaymentMode, this.mnuAddMedicine, this.mnuAddDiagnosis, this.mnuAddPrescription, this.mnuAddHoliday, this.mnuMiscellaneous, this.mnuStartUpPaths });
 		this.mnuSpecialFunctions.Name = "mnuSpecialFunctions";
 		this.mnuSpecialFunctions.Size = new System.Drawing.Size(124, 23);
 		this.mnuSpecialFunctions.Text = "Special &Functions";
-		this.mnuAddMedicine.Name = "mnuAddMedicine";
+
+        this.mnuAddPaymentMode.Name = "mnuAddPaymentMode";
+        this.mnuAddPaymentMode.Size = new System.Drawing.Size(159, 22);
+        this.mnuAddPaymentMode.Text = "Add PaymentMode";
+		this.mnuAddPaymentMode.Click += new System.EventHandler(mnuAddPaymentMode_Click);
+
+        this.mnuAddMedicine.Name = "mnuAddMedicine";
 		this.mnuAddMedicine.Size = new System.Drawing.Size(159, 22);
 		this.mnuAddMedicine.Text = "Add &Medicine";
 		this.mnuAddMedicine.Click += new System.EventHandler(mnuAddMedicine_Click);
-		this.mnuAddHoliday.Name = "mnuAddHoliday";
+
+        this.mnuAddDiagnosis.Name = "mnuAddDiagnosis";
+        this.mnuAddDiagnosis.Size = new System.Drawing.Size(159, 22);
+        this.mnuAddDiagnosis.Text = "Add &Diagnosis";
+        this.mnuAddDiagnosis.Click += new System.EventHandler(mnuAddDiagnosis_Click);
+
+        this.mnuAddPrescription.Name = "mnuAddPrescription";
+        this.mnuAddPrescription.Size = new System.Drawing.Size(159, 22);
+        this.mnuAddPrescription.Text = "Add Prescription";
+        this.mnuAddPrescription.Click += new System.EventHandler(mnuAddPrescription_Click);
+
+        this.mnuAddHoliday.Name = "mnuAddHoliday";
 		this.mnuAddHoliday.Size = new System.Drawing.Size(159, 22);
 		this.mnuAddHoliday.Text = "Add &Holiday";
 		this.mnuAddHoliday.Click += new System.EventHandler(mnuAddHoliday_Click);
@@ -433,7 +457,7 @@ public class Main_Form : Form
 				{
 					frmPatientDetails newform = new frmPatientDetails();
 					newform.MdiParent = this;
-                    newform.Show();
+					newform.Show();
 				}
 			}
 			else
@@ -828,6 +852,58 @@ public class Main_Form : Form
 			if (!IsFormExists("frmMonthlyYearlyReport"))
 			{
 				frmMonthlyYearlyReport newform = new frmMonthlyYearlyReport();
+				newform.MdiParent = this;
+				newform.Show();
+			}
+		}
+		catch (Exception excep)
+		{
+			Helpers.ErrorHandler(excep);
+		}
+	}
+
+    private void mnuAddPaymentMode_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            if (!IsFormExists("frmPaymentMode"))
+            {
+                frmPaymentMode newform = new frmPaymentMode();
+                newform.MdiParent = this;
+                newform.Show();
+            }
+        }
+        catch (Exception excep)
+        {
+            Helpers.ErrorHandler(excep);
+        }
+    }
+
+    // Add this handler alongside other menu handlers:
+    private void mnuAddPrescription_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            if (!IsFormExists("frmPrescription"))
+            {
+                MyClinicApp.Master_Forms.frmPrescription newform = new MyClinicApp.Master_Forms.frmPrescription();
+                newform.MdiParent = this;
+                newform.Show();
+            }
+        }
+        catch (Exception excep)
+        {
+            Helpers.ErrorHandler(excep);
+        }
+    }
+
+    private void mnuAddDiagnosis_Click(object sender, EventArgs e)
+	{
+		try
+		{
+			if (!IsFormExists("frmDiagnosis"))
+			{
+				MyClinicApp.Master_Forms.frmDiagnosis newform = new MyClinicApp.Master_Forms.frmDiagnosis();
 				newform.MdiParent = this;
 				newform.Show();
 			}

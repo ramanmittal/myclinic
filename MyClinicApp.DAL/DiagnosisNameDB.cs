@@ -57,4 +57,45 @@ internal class DiagnosisNameDB
 		diagnosis.Diagnosis_Name = myDataRecord.GetString(myDataRecord.GetOrdinal("DiagnosisName"));
 		return diagnosis;
 	}
+
+    public static int Insert(DiagnosisName diagnosisDetails)
+    {
+        int result = 0;
+        using (OleDbConnection myConnection = new OleDbConnection(Helpers.ConnectionString))
+        {
+            var script = @"INSERT INTO tblDiagnosis (DiagnosisName) VALUES (@DiagnosisName)";
+            using (OleDbCommand myCommand = new OleDbCommand(script, myConnection))
+            {
+                myCommand.CommandType = CommandType.Text;
+                myCommand.Parameters.AddWithValue("@DiagnosisName", diagnosisDetails.Diagnosis_Name ?? string.Empty);
+                myConnection.Open();
+                int numberOfRecordsAffected = myCommand.ExecuteNonQuery();
+                if (numberOfRecordsAffected == 0)
+                {
+                    throw new DBConcurrencyException("Insert failed for DiagnosisName");
+                }
+                result = numberOfRecordsAffected;
+            }
+            myConnection.Close();
+        }
+        return result;
+    }
+
+    public static bool Delete(int diagnosisId)
+    {
+        int result = 0;
+        using (OleDbConnection myConnection = new OleDbConnection(Helpers.ConnectionString))
+        {
+            var script = @"DELETE FROM tblDiagnosis WHERE DiagnosisId = @DiagnosisId";
+            using (OleDbCommand myCommand = new OleDbCommand(script, myConnection))
+            {
+                myCommand.CommandType = CommandType.Text;
+                myCommand.Parameters.AddWithValue("@DiagnosisId", diagnosisId);
+                myConnection.Open();
+                result = myCommand.ExecuteNonQuery();
+            }
+            myConnection.Close();
+        }
+        return result > 0;
+    }
 }

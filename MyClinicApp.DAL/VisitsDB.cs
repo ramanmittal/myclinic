@@ -246,9 +246,12 @@ WHERE tblVisits.VisitId<=@visitID AND tblVisits.PatID=@patID;
 		bool result = false;
 		using (OleDbConnection myConnection = new OleDbConnection(Helpers.ConnectionString))
 		{
-			using (OleDbCommand myCommand = new OleDbCommand(Helpers.Visit_UpdatePaymentDetails, myConnection))
+			var script = @"UPDATE tblVisits SET tblVisits.PaymentModeID = [@PaymentModeID], tblVisits.PaidAmount = IIf(ISNULL(tblVisits.PaidAmount),0,tblVisits.PaidAmount)+[@PaidAmount], tblVisits.Complaints = [@Complaint]
+WHERE tblVisits.VisitID=[@VisitID]";
+
+            using (OleDbCommand myCommand = new OleDbCommand(script, myConnection))
 			{
-				myCommand.CommandType = CommandType.StoredProcedure;
+				myCommand.CommandType = CommandType.Text;
 				myCommand.Parameters.AddWithValue("@PaymentModeId", Helpers.ValidateValues(PaymentModeID));
 				myCommand.Parameters.AddWithValue("@PaidAmount", Helpers.ValidateValues(PaidAmount));
 				myCommand.Parameters.AddWithValue("@Complaint", Helpers.ValidateValues(Complaint));

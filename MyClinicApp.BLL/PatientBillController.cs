@@ -24,7 +24,6 @@ internal class PatientBillController
 
 	public static int GetLastBillNo()
 	{
-		int billno = 0;
 		return PatientBillDB.GetLastBillNo();
 	}
 

@@ -14,4 +14,16 @@ internal class DiagnosisNameController
 	{
 		return DiagnosisNameDB.GetList();
 	}
+
+    public static bool Delete(int diagnosisId)
+    {
+        return DiagnosisNameDB.Delete(diagnosisId);
+    }
+
+    public static int Insert(string diagnosisName)
+    {
+        DiagnosisName diagnosis = new DiagnosisName();
+        diagnosis.Diagnosis_Name = diagnosisName;
+        return DiagnosisNameDB.Insert(diagnosis);
+    }
 }

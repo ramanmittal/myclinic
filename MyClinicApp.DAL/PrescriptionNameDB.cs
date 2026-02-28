@@ -55,7 +55,8 @@ internal class PrescriptionNameDB
 		int result = 0;
 		using (OleDbConnection myConnection = new OleDbConnection(Helpers.ConnectionString))
 		{
-			using (OleDbCommand myCommand = new OleDbCommand(Helpers.PrescriptionName_Insert, myConnection))
+			var script = @"insert into tblPrescriptionName (PrescripName) values (@PrescripName)";
+			using (OleDbCommand myCommand = new OleDbCommand(script, myConnection))
 			{
 				myCommand.CommandType = CommandType.Text;
 				myCommand.Parameters.AddWithValue("@PrescripName", prescriptionDetails.PrescripName);
@@ -98,9 +99,10 @@ internal class PrescriptionNameDB
 		int result = 0;
 		using (OleDbConnection myConnection = new OleDbConnection(Helpers.ConnectionString))
 		{
-			using (OleDbCommand myCommand = new OleDbCommand(Helpers.PrescriptionName_Delete, myConnection))
+            var script = @"delete from tblPrescriptionName where PrescripId = @Prescripid";
+            using (OleDbCommand myCommand = new OleDbCommand(script, myConnection))
 			{
-				myCommand.CommandType = CommandType.StoredProcedure;
+				myCommand.CommandType = CommandType.Text;
 				myCommand.Parameters.AddWithValue("@Prescripid", prescriptionid);
 				myConnection.Open();
 				result = myCommand.ExecuteNonQuery();

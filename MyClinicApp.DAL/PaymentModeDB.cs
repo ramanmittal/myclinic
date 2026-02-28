@@ -1,3 +1,4 @@
+using System;
 using System.Data;
 using System.Data.OleDb;
 using MyClinicApp.BO;
@@ -93,7 +94,9 @@ internal class PaymentModeDB
 		int result = 0;
 		using (OleDbConnection myConnection = new OleDbConnection(Helpers.ConnectionString))
 		{
-			using (OleDbCommand myCommand = new OleDbCommand(Helpers.Chambers_Insert, myConnection))
+
+			var script = @"insert into tblPaymentMode (PaymentModeCode,PaymentModeDesc) Values(@PaymentModeCode, @PaymentModeDesc)";
+			using (OleDbCommand myCommand = new OleDbCommand(script, myConnection))
 			{
 				myCommand.CommandType = CommandType.Text;
 				myCommand.Parameters.AddWithValue("@PaymentModeCode", paymentmodeDetails.PaymentModeCode);
@@ -138,9 +141,10 @@ internal class PaymentModeDB
 		int result = 0;
 		using (OleDbConnection myConnection = new OleDbConnection(Helpers.ConnectionString))
 		{
-			using (OleDbCommand myCommand = new OleDbCommand(Helpers.PaymentMode_Delete, myConnection))
+			var script = @"delete from tblPaymentMode where PaymentModeID = @PaymentModeid";
+			using (OleDbCommand myCommand = new OleDbCommand(script, myConnection))
 			{
-				myCommand.CommandType = CommandType.StoredProcedure;
+				myCommand.CommandType = CommandType.Text;
 				myCommand.Parameters.AddWithValue("@PaymentModeid", paymentmodeid);
 				myConnection.Open();
 				result = myCommand.ExecuteNonQuery();

@@ -80,11 +80,19 @@ internal class PrescriptionperVisitChangesDB
 		int result = 0;
 		using (OleDbConnection myConnection = new OleDbConnection(Helpers.ConnectionString))
 		{
-			using (OleDbCommand myCommand = new OleDbCommand(Helpers.PrescriptionperVisitChanges_Insert, myConnection))
+//			var script = @"
+//INSERT INTO tblPrecriptionperVisitChanges ( PatId, VisitChangesId, PrescripId, MedId, Dose )
+//SELECT [@PatId] AS Expr1, [@VisitChangesId] AS Expr2, [@PrescripId] AS Expr3, [@MedId] AS Expr4, [@Dose] AS Expr5;
+//";
+            var script = @"
+INSERT INTO tblPrecriptionperVisitChanges ( PatId, PrescripId, MedId, Dose )
+SELECT [@PatId] AS Expr1, [@PrescripId] AS Expr3, [@MedId] AS Expr4, [@Dose] AS Expr5;
+";
+            using (OleDbCommand myCommand = new OleDbCommand(script, myConnection))
 			{
 				myCommand.CommandType = CommandType.Text;
 				myCommand.Parameters.AddWithValue("@PatId", PrescripPerVisitDetails.PatId);
-				myCommand.Parameters.AddWithValue("@VisitChangesId", PrescripPerVisitDetails.VisitChangesId);
+				//myCommand.Parameters.AddWithValue("@VisitChangesId", PrescripPerVisitDetails.VisitChangesId);
 				myCommand.Parameters.AddWithValue("@PrescripId", PrescripPerVisitDetails.PrescripId);
 				myCommand.Parameters.AddWithValue("@MedId", PrescripPerVisitDetails.MedId);
 				myCommand.Parameters.AddWithValue("@Dose", PrescripPerVisitDetails.Dose);
