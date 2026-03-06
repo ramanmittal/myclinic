@@ -45,12 +45,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_86657008A1084BB6AF4683520071B7FA"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_8B93658A4D024590A09663131376CBBD"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -121,15 +115,15 @@
             {
             "Enabled" = "11:TRUE"
             "PromptEnabled" = "11:TRUE"
-            "PrerequisitesLocation" = "2:1"
+            "PrerequisitesLocation" = "2:2"
             "Url" = "8:"
-            "ComponentsUrl" = "8:"
+            "ComponentsUrl" = "8:https://download.microsoft.com/download/3/5/c/35c84c36-661a-44e6-9324-8786b8dbe231/accessdatabaseengine.exe"
                 "Items"
                 {
-                    "{EDC2488A-8267-493A-A98E-7D9C3B36CDF3}:.NETFramework,Version=v4.7.2"
+                    "{EDC2488A-8267-493A-A98E-7D9C3B36CDF3}:AccessEngine2016x86"
                     {
-                    "Name" = "8:Microsoft .NET Framework 4.7.2 (x86 and x64)"
-                    "ProductCode" = "8:.NETFramework,Version=v4.7.2"
+                    "Name" = "8:Microsoft Access Database Engine 2016 (32-bit)"
+                    "ProductCode" = "8:AccessEngine2016x86"
                     }
                 }
             }
@@ -139,34 +133,6 @@
     {
         "CustomAction"
         {
-            "{4AA51A2D-7D85-4A59-BA75-B0809FC8B380}:_AD33C58595F94BDBBB8CCF6E05AA3E9D"
-            {
-            "Name" = "8:Primary output from MyClinicApp (Active)"
-            "Condition" = "8:"
-            "Object" = "8:_253EFD2453D94ACAA1610620315772A4"
-            "FileType" = "3:2"
-            "InstallAction" = "3:1"
-            "Arguments" = "8:"
-            "EntryPoint" = "8:"
-            "Sequence" = "3:1"
-            "Identifier" = "8:_3C554D3E_254E_46B4_80F5_20AB70E1F108"
-            "InstallerClass" = "11:TRUE"
-            "CustomActionData" = "8:"
-            }
-            "{4AA51A2D-7D85-4A59-BA75-B0809FC8B380}:_DC063AC85B534DB19CA0E7791300B147"
-            {
-            "Name" = "8:Primary output from MyClinicApp (Active)"
-            "Condition" = "8:"
-            "Object" = "8:_253EFD2453D94ACAA1610620315772A4"
-            "FileType" = "3:2"
-            "InstallAction" = "3:2"
-            "Arguments" = "8:"
-            "EntryPoint" = "8:"
-            "Sequence" = "3:1"
-            "Identifier" = "8:_687F41E9_899B_4112_858A_F9121BAE438A"
-            "InstallerClass" = "11:TRUE"
-            "CustomActionData" = "8:"
-            }
         }
         "DefaultFeature"
         {
@@ -254,26 +220,6 @@
             {
             "SourcePath" = "8:C:\\ProgramData\\MyClinic1\\OfficeFitness.docx"
             "TargetName" = "8:OfficeFitness.docx"
-            "Tag" = "8:"
-            "Folder" = "8:_CE90E7ACB1D44A27AAADDB6D3E5C078F"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_86657008A1084BB6AF4683520071B7FA"
-            {
-            "SourcePath" = "8:D:\\MyClinic.MDB"
-            "TargetName" = "8:ClinicDB.MDB"
             "Tag" = "8:"
             "Folder" = "8:_CE90E7ACB1D44A27AAADDB6D3E5C078F"
             "Condition" = "8:"
@@ -419,7 +365,7 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:MyClinicSetUpProject"
         "ProductCode" = "8:{9A3D682F-B2EB-4110-BAB3-0BB7DBB7FC44}"
-        "PackageCode" = "8:{A767F15C-AF05-448D-81B3-0B25D96D23D3}"
+        "PackageCode" = "8:{0CF4302E-39CD-4ACD-9D32-85304D1941E6}"
         "UpgradeCode" = "8:{C524E2F4-798F-41E7-B907-0CCB407FE7B0}"
         "AspNetVersion" = "8:4.0.30319.0"
         "RestartWWWService" = "11:FALSE"
@@ -968,7 +914,7 @@
         {
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_253EFD2453D94ACAA1610620315772A4"
             {
-            "SourcePath" = "8:..\\obj\\Debug\\net40\\MyClinicApp.exe"
+            "SourcePath" = "8:..\\obj\\Release\\net40\\MyClinicApp.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_35162670C0CF409387812840106933DF"
