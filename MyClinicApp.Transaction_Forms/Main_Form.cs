@@ -648,6 +648,10 @@ public class Main_Form : Form
 			}
 			while (icount > 0)
 			{
+				if (!Directory.Exists(Backupfile.DirectoryName))
+				{
+					Directory.CreateDirectory(Backupfile.DirectoryName);
+                }
 				string[] PulledFiles = ((idiff < 0) ? Directory.GetFiles(Backupfile.DirectoryName, Backupfile.Name.Replace(".mdb", "_" + icount.ToString().PadLeft(2, '0') + "_" + DateTime.Now.AddMonths(-1).ToString("MMM") + "_" + DateTime.Now.AddMonths(-1).ToString("yyyy") + "_*.mdb")) : Directory.GetFiles(Backupfile.DirectoryName, Backupfile.Name.Replace(".mdb", "_" + icount.ToString().PadLeft(2, '0') + "_" + DateTime.Now.ToString("MMM") + "_" + DateTime.Now.ToString("yyyy") + "_*.mdb")));
 				if (PulledFiles.Length > 0)
 				{
