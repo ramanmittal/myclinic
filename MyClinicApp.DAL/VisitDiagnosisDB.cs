@@ -81,17 +81,18 @@ internal class VisitDiagnosisDB
 		{
 			using (OleDbCommand myCommand = new OleDbCommand(Helpers.VisitDiagnosis_Update, myConnection))
 			{
-				myCommand.CommandType = CommandType.StoredProcedure;
+				myCommand.CommandType = CommandType.Text;
 				myCommand.Parameters.AddWithValue("@PatId", visitdiagnosisDetails.PatId);
 				myCommand.Parameters.AddWithValue("@DiagnosisId", visitdiagnosisDetails.DiagnosisId);
 				myCommand.Parameters.AddWithValue("@VisitId", visitdiagnosisDetails.VisitId);
 				myCommand.Parameters.AddWithValue("@VisitDiagnosisId", visitdiagnosisDetails.VisitDiagnosisId);
 				myConnection.Open();
-				if (myCommand.ExecuteNonQuery() == 0)
-				{
-					throw new DBConcurrencyException("Can't update visit diagnosis as it has been updated by someone else");
-				}
-				result = true;
+				myCommand.ExecuteNonQuery();
+                //if (myCommand.ExecuteNonQuery() == 0)
+                //{
+                //	throw new DBConcurrencyException("Can't update visit diagnosis as it has been updated by someone else");
+                //}
+                result = true;
 			}
 			myConnection.Close();
 		}
